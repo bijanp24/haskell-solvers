@@ -1,0 +1,63 @@
+cabal-version:   3.0
+name:            haskell-solvers
+version:         0.1.0.0
+synopsis:        Sudoku solver and chess engine using backtracking
+license:         MIT
+build-type:      Simple
+
+common shared
+  default-language: GHC2021
+  ghc-options:      -Wall -O2
+  build-depends:
+    base       >= 4.17  && < 5,
+    array      >= 0.5   && < 0.6,
+    containers >= 0.6   && < 0.8,
+    vector     >= 0.13  && < 0.14,
+    time       >= 1.12  && < 1.15,
+    deepseq    >= 1.4   && < 1.6
+
+library
+  import:         shared
+  hs-source-dirs: src
+  exposed-modules:
+    Solver.Backtrack
+    Solver.Util
+    Sudoku.Types
+    Sudoku.Board
+    Sudoku.Parser
+    Sudoku.Examples
+    Sudoku.Constraint
+    Sudoku.Solver
+    Chess.Types
+    Chess.FEN
+    Chess.Board
+    Chess.MoveGen
+    Chess.Eval
+    Chess.Search
+    Chess.UCI
+
+executable sudoku
+  import:         shared
+  hs-source-dirs: app
+  main-is:        SudokuMain.hs
+  build-depends:  haskell-solvers
+
+executable chess
+  import:         shared
+  hs-source-dirs: app
+  main-is:        ChessMain.hs
+  build-depends:  haskell-solvers
+
+test-suite tests
+  import:         shared
+  type:           exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is:        Main.hs
+  other-modules:
+    Sudoku.SolverTest
+    Chess.FENTest
+    Chess.MoveGenTest
+  build-depends:
+    haskell-solvers,
+    tasty       >= 1.4   && < 1.6,
+    tasty-hunit >= 0.10  && < 0.11
